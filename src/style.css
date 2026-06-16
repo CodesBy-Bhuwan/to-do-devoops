@@ -1,0 +1,155 @@
+/* ─── Reset & Base ─── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #1e1e2f, #2a2a3e);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+}
+
+/* ─── Calculator Shell ─── */
+.calculator {
+    width: 380px;
+    background: #1c1c2e;
+    border-radius: 28px;
+    padding: 24px 20px 28px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        inset 0 1px 2px rgba(255, 255, 255, 0.06);
+    transition: box-shadow 0.2s;
+}
+
+/* ─── Display ─── */
+.display {
+    background: #0e0e1a;
+    color: #f0f0ff;
+    font-size: 3rem;
+    font-weight: 300;
+    text-align: right;
+    padding: 18px 20px 14px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    min-height: 80px;
+    letter-spacing: 1px;
+    overflow-x: auto;
+    white-space: nowrap;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Button Grid – 5 columns ─── */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+/* ─── General Button ─── */
+.btn {
+    background: #2a2a40;
+    color: #e8e8ff;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 18px 0;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    box-shadow: 0 4px 0 #12121e, 0 6px 12px rgba(0, 0, 0, 0.4);
+    will-change: transform;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #12121e, 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Number Buttons ─── */
+.btn.number {
+    background: #32324b;
+}
+
+.btn.number:hover {
+    background: #3c3c58;
+}
+
+/* ─── Operator Buttons ─── */
+.btn.operator {
+    background: #3d2b4a;
+    color: #d4b0ff;
+}
+
+.btn.operator:hover {
+    background: #4e3660;
+}
+
+/* ─── Clear Button ─── */
+.btn.clear {
+    background: #4a2a3a;
+    color: #ff8a8a;
+}
+
+.btn.clear:hover {
+    background: #5e3448;
+}
+
+/* ─── Equals Button ─── */
+.btn.equals {
+    background: #6d3b8a;
+    color: #fff;
+    font-size: 1.6rem;
+}
+
+.btn.equals:hover {
+    background: #814a9e;
+}
+
+/* ─── Function Buttons (sqrt, square, factorial, percent, parens) ─── */
+.btn.function,
+.btn.paren {
+    background: #2a3a4a;
+    color: #aad0ff;
+}
+
+.btn.function:hover,
+.btn.paren:hover {
+    background: #364e62;
+}
+
+/* ─── '0' spans two columns ─── */
+.btn.zero {
+    grid-column: span 2;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 420px) {
+    .calculator {
+        width: 96%;
+        padding: 18px 12px 22px;
+        border-radius: 22px;
+    }
+
+    .display {
+        font-size: 2.4rem;
+        padding: 14px 14px 10px;
+        min-height: 66px;
+    }
+
+    .btn {
+        font-size: 1.1rem;
+        padding: 14px 0;
+        border-radius: 12px;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+}
